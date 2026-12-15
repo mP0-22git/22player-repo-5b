@@ -131,7 +131,9 @@ public class BlacklistStore extends SQLiteOpenHelper {
     }
 
     private void notifyMediaStoreChanged() {
-        context.sendBroadcast(new Intent(MusicService.MEDIA_STORE_CHANGED));
+        // Explicit broadcast: the receiver is registered with RECEIVER_NOT_EXPORTED
+        context.sendBroadcast(new Intent(MusicService.MEDIA_STORE_CHANGED)
+                .setPackage(context.getPackageName()));
     }
 
     @NonNull
